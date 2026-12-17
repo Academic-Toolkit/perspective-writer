@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.14.0] - 2026-12-17
+
+### Changed
+
+- Phase 5d (cross-model polish) sends the polishing model one plain sentence and the draft, nothing else: no style requirements, no list of protected text, no background. The drafting agent keeps a checklist of atomic facts (numbers and amounts, dates and times, names, verbatim quotations) and adopts the returned text only when every checklist item is still present and no fact or request was added, removed or changed. Rewritten sentences, regrouped paragraphs and added headings no longer cause a rollback. One round by default (#41).
+- The correspondence facet no longer treats paragraph boundaries as protected in Phase 5d. Forms of address, the signature block and how copied recipients are mentioned are still checked (#41).
+- Phase 5e, 5f and 5g refer to the Phase 5d checklist where they used to refer to frozen spans; Phase 5f no longer requires the paragraph count to stay the same (#41).
+
 ## [4.13.1] - 2026-11-08
 
 ### Fixed

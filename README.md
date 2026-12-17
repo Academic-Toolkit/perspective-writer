@@ -103,7 +103,7 @@ different numbers of viewpoints:
 | Core **Phase 5c: Ensemble Review** | **Single letter**, just before it goes out | Many, mutually blind | Independently re-check *this* draft's facts, register, and action items |
 | Core **Phase 5d: Cross-model Polish** | **Single letter**, just before it goes out | One, but never the drafter | Rewrite *this* draft's prose without touching the facts it anchored |
 | Core **Phase 5e: Native-syntax Read** | **Single letter**, just before it goes out | One, never the drafter, and blind to where the text came from, your `CLAUDE.md` included; runs as the plugin's own `native-syntax-reader` agent | Flag sentences whose word order a native writer of the output language would not produce; never rewrites |
-| Core **Phase 5f: Smooth Pass** | **Single letter**, just before it goes out | One, never the drafter, given one plain sentence plus everything the drafting used | Produce an unconstrained smoothed candidate; it is adopted only if it passes the frozen-span and anti-pattern checks, and only after the writer has seen the diff |
+| Core **Phase 5f: Smooth Pass** | **Single letter**, just before it goes out | One, never the drafter, given one plain sentence plus everything the drafting used | Produce an unconstrained smoothed candidate; it is adopted only if it passes the Phase 5d checklist and the anti-pattern checks, and only after the writer has seen the diff |
 | Core **Phase 5g: Redundancy Trim** | **Single letter**, just before it goes out | The drafting agent itself, reading the Smooth Pass candidate as a hint | Delete or merge statements the letter already makes elsewhere; never adds anything, and the writer sees every cut with its reason |
 
 The learning skills make the *next* draft sound more like you. Phase 5c catches what is wrong with *this*
@@ -118,8 +118,10 @@ qualification matters now that 5d exists — see the next paragraph.
 **Phase 5d** is the step after 5c and before delivery, and it is a different kind of step: 5c *reviews*
 and returns findings; 5d *rewrites* and returns text. It runs a three-tier ladder — an external model,
 then an independent subagent, then plain delivery — and **every tier exits to a delivered draft**. The
-request carries a list of frozen spans covering the facts anchored in the understanding phases; the
-returned text is verified span by span and rolled back to the pre-polish draft on any mismatch. Here
+request is one plain sentence plus the draft, with no style requirements and no list of protected
+text. The drafting agent keeps a checklist of the atomic facts anchored in the understanding phases
+(numbers and amounts, dates, names, verbatim quotations), checks the returned text against it and
+against the draft's facts and requests, and rolls back to the pre-polish draft on any mismatch. Here
 `codex-pro` and `parallel-ai-agents` are a **degradable preference, never a precondition**: absent
 either one the ladder drops a tier and the draft still ships, byte-identical to what it would have been.
 Nothing is declared in `plugin.json` for 5d either.
@@ -129,7 +131,7 @@ rewrites; 5e is deliberately blind and only flags. Its reader is an independent 
 the text, its language tag, and the checkpoint list for that language (for Traditional Chinese,
 `references/zh-Hant-syntax-checkpoints.md`, which also lists counter-examples the reader must not flag) —
 no drafts, no source material, no recipient context. The drafting agent decides which suggestions to
-adopt, and an adopted rewrite must pass the same frozen-span verification as 5d. 5e also runs after every
+adopt, and an adopted rewrite must pass the same two checks as a 5d reply. 5e also runs after every
 revision round in Phase 6, on the changed sentences plus one neighbour on each side, because a sentence
 added during revision otherwise reaches the user without passing any check (#17). When no reader can be
 dispatched, the draft ships unchanged with one line saying the read did not run. Nothing is declared in
